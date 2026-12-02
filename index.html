@@ -463,23 +463,207 @@ html.splash .splash-el{display:grid;position:fixed;inset:0;z-index:200;place-ite
 @keyframes navDrop{from{opacity:0;transform:translateY(-28px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes fabIn{from{opacity:0;transform:scale(.5) translateY(20px)}to{opacity:1;transform:none}}
 html.intro .nav-pill{animation:navDrop .95s cubic-bezier(.16,1,.3,1) var(--b) both}
-html.intro .locbar,html.intro .col-a>section,html.intro .col-b>section,html.intro .stats,html.intro .trend,html.intro footer{animation:rise 1.05s cubic-bezier(.16,1,.3,1) calc(var(--b) + var(--d,0) * .09s) both}
+html.intro .locbar,html.intro .col-a>section,html.intro .col-b>section,html.intro .stats,html.intro footer{animation:rise 1.05s cubic-bezier(.16,1,.3,1) calc(var(--b) + var(--d,0) * .09s) both}
 html.intro .locbar{--d:1}
 html.intro .col-a>section:nth-child(1){--d:2}
 html.intro .col-a>section:nth-child(2){--d:3}
 html.intro .col-b>section{--d:3}
 html.intro .stats{--d:4}
-html.intro .trend{--d:5}
 html.intro footer{--d:6}
 html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b) + .7s) both,sosPulse 2.6s ease-out infinite}
 @media (prefers-reduced-motion:reduce){
   html.splash .splash-el{display:none}
-  html.intro .nav-pill,html.intro .locbar,html.intro .col-a>section,html.intro .col-b>section,html.intro .stats,html.intro .trend,html.intro footer,html.intro .sos-fab{animation:none!important}
+  html.intro .nav-pill,html.intro .locbar,html.intro .col-a>section,html.intro .col-b>section,html.intro .stats,html.intro footer,html.intro .sos-fab{animation:none!important}
 }
+/* ================= Dashboard (สไตล์ Apple product launch) ================= */
+.dash{margin-bottom:20px}
+.dash-head{padding:36px 2px 22px}
+.dash-h{font-size:clamp(2.3rem,7.5vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.dash-h span{background:linear-gradient(90deg,var(--accent),#bf5af2 55%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-head .sub{margin-top:10px;font-size:1.05rem}
+html:not([data-view="home"]) .dash-head{display:none}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{grid-column:span 2;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:190px;padding:22px;border-radius:30px;background:var(--panel);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.04)}
+.tile.rv{opacity:0;transform:translateY(44px) scale(.965);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n,0) * 90ms)}
+.tile.rv.in{opacity:1;transform:none}
+.t-eye{font-size:.95rem;font-weight:600;color:var(--mute);letter-spacing:-.005em}
+.t-num{margin-top:auto;font-size:clamp(2.8rem,6.4vw,3.9rem);font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.t-num{font-size:clamp(2.4rem,5vw,3.3rem)}
+.t-num small{display:block;font-size:.34em;font-weight:600;letter-spacing:0;margin:6px 0 0;color:var(--mute)}
+.t-cap{font-size:.92rem;color:var(--mute);line-height:1.4}
+.t-cap b{color:inherit;font-weight:700}
+.t-name{font-weight:700;font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere}
+.t-row{display:flex;align-items:center;gap:18px;margin-top:auto}
+.t-hero{grid-column:span 6;min-height:430px;color:#fff;border:0;gap:8px;padding:28px 28px 22px;background:radial-gradient(120% 90% at 88% -10%,color-mix(in srgb,var(--hc,#30d158) 42%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 115%,rgba(10,132,255,.32),transparent 62%),#0b0b10}
+.t-hero .t-eye,.t-hero .t-cap{color:rgba(255,255,255,.72)}
+.t-hero .t-num{margin-top:6px;font-size:clamp(4rem,13vw,7.5rem);color:var(--hc,#30d158)}
+.t-hero .t-num small{display:inline;margin:0 0 0 5px;font-size:.38em;color:inherit;opacity:.7}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px}
+.pill{padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem;color:#000;background:var(--hc,#30d158)}
+.pill.soft{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.chart{position:relative;margin-top:10px;touch-action:pan-y;cursor:crosshair}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:rgba(255,255,255,.14);stroke-width:1;stroke-dasharray:3 5}
+.chart .gt{fill:rgba(255,255,255,.4);font-size:11px}
+.chart .ln{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1) .35s}
+.chart .ar{transition:opacity 1.2s ease .9s}
+.t-hero:not(.in) .chart .ln{stroke-dashoffset:1}
+.t-hero:not(.in) .chart .ar{opacity:0}
+.chart .pk{fill:#fff}
+.chart .pt{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.chart #dScrub{stroke:rgba(255,255,255,.55);stroke-width:1.2;opacity:0}
+.chart #dScrubDot{fill:#fff;opacity:0}
+.axis{display:flex;justify-content:space-between;margin-top:6px;font-size:.8rem;color:rgba(255,255,255,.55);padding:0 2px}
+.tip{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:6px 12px;border-radius:12px;font-size:.85rem;white-space:nowrap;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);opacity:0;pointer-events:none;transition:opacity .15s}
+.tip b{font-weight:700}
+.ring-w{position:relative;flex:none}
+.ring{display:block;width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.4;stroke-linecap:round}
+.ring .rb{stroke:var(--fill)}
+.ring .rf{stroke:var(--rc,var(--accent));stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pv,0));transition:stroke-dashoffset 1.5s cubic-bezier(.16,1,.3,1) .3s}
+.tile:not(.in) .ring .rf{stroke-dashoffset:100}
+.ring-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:700;font-size:1.35rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.t-wide{grid-column:span 4}
+.t-half{grid-column:span 3}
+.daily{display:flex;gap:14px;align-items:flex-end;margin-top:auto;height:150px}
+.db{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}
+.db b{font-size:1.05rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.db u{flex:1;width:100%;max-width:70px;display:flex;align-items:flex-end;border-radius:14px;background:var(--fill);overflow:hidden;text-decoration:none}
+.db u i{display:block;width:100%;height:var(--h,4%);border-radius:14px;background:var(--c);transition:height 1.3s cubic-bezier(.16,1,.3,1) .3s}
+.tile:not(.in) .db u i{height:0}
+.db span{font-size:.85rem;font-weight:600}
+.db small{font-size:.78rem;color:var(--mute)}
+.t-blue{color:#fff;border:0;background:linear-gradient(150deg,#0a84ff,#5e5ce6 70%,#bf5af2)}
+.t-blue .t-eye,.t-blue .t-cap,.t-blue .t-num small{color:rgba(255,255,255,.82)}
+.t-warm{color:#fff;border:0;background:linear-gradient(150deg,#ff9f0a,#ff6a3d 55%,#ff375f)}
+.t-warm .t-eye,.t-warm .t-cap,.t-warm .t-num small{color:rgba(255,255,255,.88)}
+.hum{height:6px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:6px}
+.hum i{display:block;height:100%;width:var(--w,0%);border-radius:3px;background:#fff;transition:width 1.3s cubic-bezier(.16,1,.3,1) .3s}
+.tile:not(.in) .hum i{width:0}
+@media (max-width:760px){
+  .tile{grid-column:span 3;min-height:170px;border-radius:26px;padding:18px}
+  .t-hero,.t-wide,.t-prob,.t-wx{grid-column:span 6}
+  .t-hero{min-height:380px;padding:22px 20px 18px}
+  .bento{gap:12px}
+}
+@media (max-width:420px){.t-half,.t-blue{grid-column:span 6}}
+@media (prefers-reduced-motion:reduce){
+  .tile.rv{opacity:1;transform:none;transition:none}
+  .chart .ln,.chart .ar,.ring .rf,.db u i,.hum i{transition:none!important}
+}
+/* ================= Hero สไตล์ Apple Weather + เกจ + รายชั่วโมง ================= */
+@property --g1{syntax:"<color>";inherits:false;initial-value:#2f80ed}
+@property --g2{syntax:"<color>";inherits:false;initial-value:#56ccf2}
+.wx-hero{--g1:#2f80ed;--g2:#56ccf2}
+.wx-hero[data-c="cloud"]{--g1:#5b6b85;--g2:#8fa0b8}
+.wx-hero[data-c="rain"]{--g1:#2c3a56;--g2:#5f7699}
+.wx-hero[data-c="night"]{--g1:#0b1330;--g2:#2c3e78}
+.wx-hero[data-c="nightrain"]{--g1:#090f1f;--g2:#34466b}
+.wx-hero[data-c="high"]{--g1:#c2410c;--g2:#fb923c}
+.wx-hero[data-c="crit"]{--g1:#9f1239;--g2:#ef4444}
+.wx-hero.locbar{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;padding:26px 26px 22px;margin-bottom:20px;color:#fff;
+  background:radial-gradient(110% 70% at 90% -15%,rgba(255,255,255,.32),transparent 58%),radial-gradient(70% 60% at 0% 112%,rgba(255,255,255,.13),transparent 60%),linear-gradient(165deg,var(--g1),var(--g2));
+  box-shadow:0 26px 60px -18px color-mix(in srgb,var(--g2) 60%,transparent),inset 0 1px 1px rgba(255,255,255,.4);
+  transition:--g1 1.4s ease,--g2 1.4s ease,box-shadow 1.4s ease}
+.wx-hero .fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-in{position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.wx-hero .eyebrow,.wx-hero .sub{color:rgba(255,255,255,.78)}
+.wx-hero .place{font-size:clamp(1.6rem,4.6vw,2.2rem);letter-spacing:-.02em}
+.hero-wx{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-weight:600;font-size:.95rem;text-align:center;max-width:120px}
+.hero-wx .ic{width:38px;height:38px;stroke-width:1.5}
+.hero-temp{margin-top:4px;font-size:clamp(5.5rem,19vw,9rem);font-weight:200;letter-spacing:-.06em;line-height:1.02;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(0,0,0,.14)}
+.hero-temp small{font-size:.5em;font-weight:300;vertical-align:top;position:relative;top:.08em;margin-left:2px;letter-spacing:0}
+.hero-meta{display:flex;flex-direction:column;gap:2px;font-weight:500;font-size:1.02rem;color:rgba(255,255,255,.94)}
+.wx-hero .loc-meta{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.24)}
+.wx-hero button.pri{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wx-hero button.pri:hover{background:rgba(255,255,255,.32)}
+.wx-hero .stat-line,.wx-hero .msg{color:rgba(255,255,255,.84)}
+.wx-hero .switch{background:rgba(255,255,255,.3)}
+.wx-hero .switch[aria-checked="false"]:hover{background:rgba(255,255,255,.4)}
+.wx-hero .switch[aria-checked="true"]{background:var(--sw)}
+.wx-hero .switch-text b{color:#fff}
+.wx-hero .switch-text span{color:rgba(255,255,255,.8)}
+@media (max-width:560px){.wx-hero.locbar{padding:22px 20px 18px;border-radius:30px}.wx-hero .switch-row{border-top-color:rgba(255,255,255,.24)}}
+html.intro .col-a>section:nth-child(3){--d:4}
+.cols>div{grid-template-columns:minmax(0,1fr)}
+
+/* การ์ดความเสี่ยง: เรืองแสง + เกจครึ่งวงกลม */
+.card.risk{position:relative;overflow:hidden;isolation:isolate}
+.card.risk::before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;top:-30%;height:380px;pointer-events:none;background:radial-gradient(50% 60% at 50% 0%,color-mix(in srgb,var(--lvl) 30%,transparent),transparent 72%)}
+.risk .label{text-align:center}
+.gauge-wrap{position:relative;max-width:390px;margin:10px auto 22px}
+.gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.gmk{transform-box:view-box;transform-origin:120px 120px;transition:transform 1.5s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+#gProg{transition:stroke-dashoffset 1.5s cubic-bezier(.16,1,.3,1),opacity .4s}
+.gauge-c{position:absolute;left:0;right:0;bottom:2px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge-c .risk-num{font-size:clamp(3.4rem,14vw,4.9rem);line-height:1;text-shadow:0 0 38px color-mix(in srgb,var(--lvl) 55%,transparent)}
+.gauge-c .risk-num small{font-size:.4em}
+.gauge-c .risk-lvl{font-size:1.2rem;margin-top:2px}
+.gauge-sub{text-align:center;margin-top:12px}
+
+/* แถบพยากรณ์รายชั่วโมง */
+.hourly h2{margin-bottom:6px}
+.hr-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 22px;margin:0 -22px;padding:6px 22px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 30px),transparent)}
+.hr-strip::-webkit-scrollbar{display:none}
+.hr{position:relative;flex:0 0 66px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 16px;border-radius:22px;background:var(--panel2);overflow:hidden}
+.hr-t{font-size:.8rem;font-weight:600;color:var(--mute);white-space:nowrap}
+.hr .ic{width:27px;height:27px;stroke-width:1.5}
+.hi{display:block;line-height:0}
+.hi-sun,.hi-cloud-sun{color:#ff9f0a}
+.hi-moon,.hi-cloud-moon{color:#8e8cff}
+.hi-cloud,.hi-fog{color:#8e8e93}
+.hi-cloud-rain,.hi-storm{color:var(--water)}
+.hr b{font-size:1.1rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hr em{font-style:normal;font-size:.78rem;font-weight:600;color:var(--water);min-height:1.15em}
+.hr i{position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:2px 2px 0 0;background:var(--c)}
+.hr.now{background:color-mix(in srgb,var(--accent) 12%,var(--panel));box-shadow:inset 0 0 0 2px var(--accent)}
+.hr.now .hr-t{color:var(--accent)}
+@media (max-width:560px){.hr-strip{margin:0 -20px;padding-left:20px;padding-right:20px}}
+/* ================= Tab bar ล่าง (มือถือ) + Skeleton ตอนโหลด ================= */
+.tabbar{display:none}
+@keyframes tabIn{from{opacity:0;transform:translate(-50%,70px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:760px){
+  .tabbar{display:flex;position:fixed;z-index:84;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));padding:6px;border-radius:999px;
+    background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-border);box-shadow:var(--g-sh),var(--g-hi)}
+  .tabbar::before{content:"";position:absolute;top:6px;bottom:6px;left:0;width:var(--tw,0px);transform:translateX(var(--tx,0px));border-radius:999px;opacity:var(--to,0);
+    background:var(--thumb-bg);box-shadow:0 2px 8px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .55s cubic-bezier(.32,.72,0,1),width .55s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+  .tabbar:not(.ready)::before{transition:none}
+  .tab{position:relative;z-index:1;flex:1;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px 6px;border-radius:999px;
+    color:var(--mute);text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:-.01em;transition:color .3s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+  .tab .ic{width:24px;height:24px;stroke-width:1.75}
+  .tab[aria-current="page"]{color:var(--accent)}
+  .tab:active{transform:scale(.9)}
+  .wrap{padding-bottom:172px}
+  .sos-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  html.intro .tabbar{animation:tabIn .95s cubic-bezier(.16,1,.3,1) calc(var(--b) + .55s) both}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){html.intro .tabbar{animation:none!important}.tabbar::before,.tab{transition:none!important}}
+
+@keyframes shim{to{background-position:-200% 0}}
+html.loading .sk,html.loading #wlMain,html.loading #dChart{
+  background:linear-gradient(90deg,rgba(120,120,128,.14) 25%,rgba(120,120,128,.28) 50%,rgba(120,120,128,.14) 75%);background-size:200% 100%;animation:shim 1.5s linear infinite}
+html.loading .sk{display:inline-block;min-width:2.2ch;border-radius:14px;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;box-shadow:none}
+html.loading .wx-hero .sk,html.loading .t-hero .sk,html.loading .t-blue .sk,html.loading .t-warm .sk,html.loading .t-hero #dChart{
+  background:linear-gradient(90deg,rgba(255,255,255,.14) 25%,rgba(255,255,255,.32) 50%,rgba(255,255,255,.14) 75%);background-size:200% 100%}
+html.loading #wlMain{min-height:132px;color:transparent;border-radius:18px}
+html.loading #dChart{min-height:230px;border-radius:22px}
+html.loading #advT{display:block;width:62%;min-height:1.4em}
+html.loading #advD{display:block;width:92%;min-height:2.6em}
+html.loading #hHL{width:52%}
+html.loading #hRisk{display:block;width:64%;min-height:1.5em}
+html.loading .hero-temp .sk{min-width:2.4ch;border-radius:28px}
+html.loading .gauge-c .risk-num .sk{min-width:1.8ch}
+html.loading #lvl,html.loading #lvlDesc.sk{min-width:7em}
+.hr.skc{gap:9px;padding:14px 0 18px}
+.skc .sb{display:block;border-radius:12px;background:linear-gradient(90deg,rgba(120,120,128,.14) 25%,rgba(120,120,128,.28) 50%,rgba(120,120,128,.14) 75%);background-size:200% 100%;animation:shim 1.5s linear infinite}
+@media (prefers-reduced-motion:reduce){html.loading .sk,html.loading #wlMain,html.loading #dChart,.skc .sb{animation:none!important}}
 </style>
 <script>
 /* เปิดหน้าครั้งแรกในแต่ละเซสชัน: มี splash โลโก้ก่อน ครั้งต่อไป: มีแค่แอนิเมชันค่อยๆ ขึ้นมา */
-(function(){var c=document.documentElement.classList;try{if(!sessionStorage.getItem("fast_intro")){sessionStorage.setItem("fast_intro","1");c.add("intro","splash");return}}catch(e){}c.add("intro")})();
+(function(){var c=document.documentElement.classList;c.add("loading");try{if(!sessionStorage.getItem("fast_intro")){sessionStorage.setItem("fast_intro","1");c.add("intro","splash");return}}catch(e){}c.add("intro")})();
 </script>
 </head>
 <body>
@@ -510,6 +694,12 @@ html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b
 <symbol id="i-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
+<symbol id="i-cloud-moon" viewBox="0 0 24 24"><path d="M13 16a3 3 0 0 1 0 6H7a5 5 0 1 1 4.9-6Z"/><path d="M10.1 9A6 6 0 0 1 16 4a4.24 4.24 0 0 0 6 6 6 6 0 0 1-3 5.197"/></symbol>
+<symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></symbol>
+<symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></symbol>
 </defs></svg>
 
 <div id="page">
@@ -527,35 +717,43 @@ html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b
       <h2 class="view-title" id="viewTitle"></h2>
     </div>
 
-  <section class="locbar" data-sec="loc">
-    <div class="loc-main">
-      <div class="place" id="place">กำลังโหลด...</div>
-      <div class="sub" id="coordText"></div>
-    </div>
-    <div class="loc-meta">
-      <span class="stat-line"><i class="dot" id="dotS"></i><span id="updated">ยังไม่ได้อัปเดต</span></span>
-      <button class="pri" id="gps" type="button"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>ใช้ตำแหน่งปัจจุบัน</button>
-      <div class="switch-row">
-        <button class="switch" id="alarmBtn" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดระบบเตือน"><span class="knob"></span></button>
-        <div class="switch-text"><b>ระบบเตือน</b><span id="alarmState"></span></div>
+  <section class="locbar wx-hero" id="hero" data-sec="loc" data-c="clear">
+    <canvas class="fx" id="rainFx" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="hero-top">
+        <div class="loc-main">
+          <div class="eyebrow">ตำแหน่งของคุณ</div>
+          <div class="place" id="place">กำลังโหลด...</div>
+          <div class="sub" id="coordText"></div>
+        </div>
+        <div class="hero-wx"><svg class="ic" aria-hidden="true"><use id="hIco" href="#i-cloud-sun"/></svg><span id="hCond">--</span></div>
       </div>
+      <div class="hero-temp"><span id="hTemp">--</span><small>°</small></div>
+      <div class="hero-meta"><span id="hHL">กำลังโหลดข้อมูลอากาศ...</span><span id="hRisk"></span></div>
+      <div class="loc-meta">
+        <span class="stat-line"><i class="dot" id="dotS"></i><span id="updated">ยังไม่ได้อัปเดต</span></span>
+        <button class="pri" id="gps" type="button"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>ใช้ตำแหน่งปัจจุบัน</button>
+        <div class="switch-row">
+          <button class="switch" id="alarmBtn" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดระบบเตือน"><span class="knob"></span></button>
+          <div class="switch-text"><b>ระบบเตือน</b><span id="alarmState"></span></div>
+        </div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
     </div>
-    <div class="msg" id="msg" aria-live="polite"></div>
   </section>
 
   <div class="cols">
     <div class="col-a">
       <section class="card risk" id="banner" data-sec="risk" aria-live="polite">
         <div class="label">ความเสี่ยงน้ำท่วมที่ตำแหน่งของคุณ</div>
-        <div class="risk-main">
-          <div class="risk-num"><span id="num">--</span><small>%</small></div>
-          <div class="risk-lvl" id="lvl">กำลังวิเคราะห์...</div>
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge"></div>
+          <div class="gauge-c">
+            <div class="risk-num"><span id="num">--</span><small>%</small></div>
+            <div class="risk-lvl" id="lvl">กำลังวิเคราะห์...</div>
+          </div>
         </div>
-        <div class="sub" id="lvlDesc"></div>
-        <div class="scale" aria-hidden="true">
-          <div class="track"><div class="zones"><i></i><i></i><i></i><i></i></div><div class="mk" id="mk"></div></div>
-          <div class="zl"><span>ต่ำ</span><span>เฝ้าระวัง</span><span>สูง</span><span>วิกฤต</span></div>
-        </div>
+        <div class="sub gauge-sub" id="lvlDesc"></div>
         <div class="advice" id="advice" data-t="ok">
           <div class="adv-ico" id="advIco" aria-hidden="true"><svg class="ic"><use id="advUse" href="#i-check"/></svg></div>
           <div><div class="adv-t" id="advT">กำลังวิเคราะห์...</div><div class="adv-d" id="advD"></div></div>
@@ -566,6 +764,11 @@ html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b
           <div class="rc-sub">สูงสุดใน 6 ชั่วโมงข้างหน้า <b id="rcMax">--%</b></div>
         </div>
         <ul id="acts"></ul>
+      </section>
+
+      <section class="card hourly" data-sec="risk">
+        <h2>พยากรณ์รายชั่วโมง</h2>
+        <div class="hr-strip" id="hrStrip" role="list" aria-label="พยากรณ์รายชั่วโมง 48 ชั่วโมง"></div>
       </section>
 
       <section class="card wl-card" id="wlCard" data-sec="water">
@@ -614,12 +817,70 @@ html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b
     <div class="wx-line">อุณหภูมิ <span id="sTemp">--</span> °C • ความชื้น <span id="sHum">--</span>%</div>
   </section>
 
-  <section class="card trend" data-sec="trend">
-    <h2>แนวโน้มความเสี่ยงน้ำท่วม</h2>
-    <div class="bars" id="bars"></div>
-    <div class="labels" id="labels"></div>
-    <div class="rowlabel">โอกาสฝนตก</div>
-    <div class="prow" id="prow"></div>
+  <section class="dash" data-sec="trend">
+    <div class="dash-head">
+      <h2 class="dash-h">แนวโน้ม<br><span>48 ชั่วโมงข้างหน้า</span></h2>
+      <p class="sub">ภาพรวมความเสี่ยง ฝน และระดับน้ำ ในที่เดียว</p>
+    </div>
+    <div class="bento">
+      <article class="tile rv t-hero" id="dHero">
+        <div class="t-eye">ความเสี่ยงน้ำท่วมสูงสุดใน 48 ชม.</div>
+        <div class="hero-row">
+          <div class="t-num"><span data-n id="dPeak">--</span><small>%</small></div>
+          <div class="hero-pills"><span class="pill" id="dLvl">--</span><span class="pill soft" id="dNow">ตอนนี้ --%</span></div>
+        </div>
+        <div class="t-cap" id="dWhen">กำลังวิเคราะห์...</div>
+        <div class="chart" id="dChart"></div>
+        <div class="axis" id="dAxis"></div>
+        <div class="tip" id="dTip"></div>
+      </article>
+
+      <article class="tile rv">
+        <div class="t-eye">ฝนสะสม 24 ชม.</div>
+        <div class="t-num"><span data-n id="dR24">--</span><small>มม.</small></div>
+        <div class="t-cap" id="dR48">--</div>
+      </article>
+
+      <article class="tile rv">
+        <div class="t-eye">ฝนแรงที่สุด</div>
+        <div class="t-num"><span data-n id="dRate">--</span><small>มม./ชม.</small></div>
+        <div class="t-cap" id="dRateCap">--</div>
+      </article>
+
+      <article class="tile rv t-prob">
+        <div class="t-eye">โอกาสฝนตกสูงสุด</div>
+        <div class="t-row">
+          <div class="ring-w"><svg class="ring" viewBox="0 0 36 36" id="dProbRing" style="--rc:var(--accent)"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><div class="ring-n"><span data-n id="dProbN">--</span>%</div></div>
+          <div class="t-cap">ใน 48 ชั่วโมงข้างหน้า</div>
+        </div>
+      </article>
+
+      <article class="tile rv t-wide">
+        <div class="t-eye">ความเสี่ยงรายวัน</div>
+        <div class="daily" id="dDaily"></div>
+      </article>
+
+      <article class="tile rv t-blue">
+        <div class="t-eye">ชั่วโมงที่เสี่ยงสูง</div>
+        <div class="t-num"><span data-n id="dHi">--</span><small>ชม.</small></div>
+        <div class="t-cap" id="dHiCap">--</div>
+      </article>
+
+      <article class="tile rv t-half">
+        <div class="t-eye">ระดับน้ำสถานีใกล้คุณ</div>
+        <div class="t-row">
+          <div class="ring-w"><svg class="ring" viewBox="0 0 36 36" id="dWRing"><circle class="rb" cx="18" cy="18" r="15.9155"/><circle class="rf" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><div class="ring-n"><span data-n id="dWN">--</span>%</div></div>
+          <div><div class="t-name" id="dWName">--</div><div class="t-cap" id="dWCap">--</div></div>
+        </div>
+      </article>
+
+      <article class="tile rv t-half t-warm t-wx">
+        <div class="t-eye">สภาพอากาศตอนนี้</div>
+        <div class="t-num"><span data-n id="dTemp">--</span><small>°C</small></div>
+        <div class="t-cap">ความชื้น <b id="dHum">--</b>%</div>
+        <div class="hum"><i id="dHumBar"></i></div>
+      </article>
+    </div>
   </section>
 
   <footer>ข้อมูล: Open-Meteo · ThaiWater · RainViewer<br>ใช้ประกอบการประเมินเบื้องต้น ไม่ใช้แทนประกาศทางการ</footer>
@@ -640,6 +901,13 @@ html.intro .sos-fab{animation:fabIn .8s cubic-bezier(.34,1.4,.64,1) calc(var(--b
     <button class="menu-item menu-sos" id="menuSos" type="button" style="--i:7;--tile:#e11d16"><span class="mi-ic"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="mi-t">ขอความช่วยเหลือ</span></button>
   </nav>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="เมนูหลัก">
+  <a class="tab" href="#home" data-v="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>ภาพรวม</span></a>
+  <a class="tab" href="#map" data-v="map"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>แผนที่</span></a>
+  <a class="tab" href="#water" data-v="water"><svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg><span>สถานีน้ำ</span></a>
+  <a class="tab" href="#trend" data-v="trend"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>แนวโน้ม</span></a>
+</nav>
 
 <button type="button" class="sos-fab" id="sosFab" aria-label="ขอความช่วยเหลือฉุกเฉิน"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span class="sos-fab-txt">ขอความช่วยเหลือ</span></button>
 
@@ -830,6 +1098,7 @@ function onPos(p) {
   say("ใช้ตำแหน่งปัจจุบันของเครื่อง");
 }
 function onGeoError(e) {
+  stopLoading();
   if (e.code === 1) {
     stopAuto();
     say("ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง");
@@ -852,7 +1121,7 @@ async function refresh() {
   say("กำลังตรวจสอบสภาพอากาศ...");
   try {
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + loc.lat + "&longitude=" + loc.lon +
-      "&current=temperature_2m,relative_humidity_2m,rain&hourly=rain,precipitation_probability" +
+      "&current=temperature_2m,relative_humidity_2m,rain&hourly=rain,precipitation_probability,temperature_2m,weather_code" +
       "&past_days=1&forecast_days=4&timezone=auto";
     const res = await fetch(url);
     if (!res.ok) throw new Error(res.status);
@@ -867,6 +1136,7 @@ async function refresh() {
   } catch (e) {
     console.error(e);
     $("dotS").dataset.s = "bad";
+    stopLoading();
     say("ดึงข้อมูลอากาศไม่สำเร็จ ระบบจะลองใหม่");
   }
 }
@@ -884,8 +1154,8 @@ function render(d) {
 
   const risk = at(0), idx = lvlIdx(risk), L = LV[idx];
   document.documentElement.style.setProperty("--lvl", L.c);
-  $("num").textContent = risk;
-  $("mk").style.left = Math.min(100, risk) + "%";
+  { const nEl = $("num"); nEl._v = risk; nEl._d = 0; animNum(nEl); }
+  setGauge(risk);
   $("lvl").textContent = L.name;
   $("lvlDesc").textContent = W.st && W.score >= 35 ? "ระดับน้ำที่สถานี" + W.st.name + " อยู่ที่ " + Math.round(W.st.fill) + "% ของตลิ่ง" : "";
   $("miRisk").textContent = risk + "%"; $("miRisk").style.color = L.c;
@@ -897,10 +1167,11 @@ function render(d) {
   $("sMax").textContent = mx(R, i, i + 5).toFixed(1);
   $("sSum").textContent = sum(i, i + 23).toFixed(1);
 
-  const vals = OFFSETS.map(([o]) => at(o));
-  $("bars").innerHTML = vals.map((v, n) => '<div class="col' + (n ? "" : " now") + '"><div class="v">' + v + '%</div><div class="b" style="height:' + v * 1.2 + 'px;--c:' + LV[lvlIdx(v)].c + '"></div></div>').join("");
-  $("labels").innerHTML = OFFSETS.map(([o, t], n) => "<div><b>" + t + "</b>" + (o ? "<span>" + hrsAhead(o) + "</span>" : "") + '<em style="color:' + LV[lvlIdx(vals[n])].c + '">' + LV[lvlIdx(vals[n])].name + "</em></div>").join("");
-  $("prow").innerHTML = OFFSETS.map(([o]) => { const p = Math.round(P[i + o] || 0); return '<div class="pi"><b>' + p + '%</b><i style="--p:' + p + '%"></i></div>'; }).join("");
+  const series = Array.from({ length: 49 }, (_, o) => at(o));
+  const dctx = { R, P, i, cur, sum, mx, times: d.hourly.time, T: d.hourly.temperature_2m, WC: d.hourly.weather_code };
+  renderDash(series, dctx);
+  renderHero(series, dctx);
+  renderHourly(series, dctx);
 
   /* Alarm: ดูความเสี่ยงสูงสุดของตอนนี้และอีก 3 ชม. ข้างหน้า และหาว่าฝนหนัก (10 มม./ชม. ขึ้นไป) จะมาเมื่อไหร่ */
   const soon = Math.max(risk, at(3));
@@ -930,8 +1201,271 @@ function render(d) {
   $("advT").textContent = adv[2];
   $("advD").textContent = adv[3];
 
+  stopLoading();
   checkAlarm(lvlIdx(soon), soon, eta);
 }
+
+/* ---------- Dashboard (สไตล์ Apple product launch) ---------- */
+const DASH_C = ["#30d158", "#ffd60a", "#ff9f0a", "#ff453a"];
+const dashHex = v => DASH_C[lvlIdx(v)];
+const SC = [[0, [48, 209, 88]], [25, [255, 214, 10]], [50, [255, 159, 10]], [75, [255, 69, 58]], [100, [255, 69, 58]]];
+const colAt = v => { for (let k = 1; k < SC.length; k++) if (v <= SC[k][0]) { const [a, ca] = SC[k - 1], [b, cb] = SC[k], t = (v - a) / (b - a); return ca.map((x, j) => Math.round(x + (cb[j] - x) * t)).join(","); } return SC[4][1].join(","); };
+const noMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dd = { S: null, ys: null };
+
+function animNum(el) {
+  const to = el._v, dec = el._d || 0, from = parseFloat(el.textContent) || 0;
+  cancelAnimationFrame(el._r);
+  if (to === undefined) return;
+  if (noMotion() || from === to) { el.textContent = to.toFixed(dec); return; }
+  const t0 = performance.now(), D = 1300;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / D), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
+    el.textContent = (from + (to - from) * e).toFixed(dec);
+    if (k < 1) el._r = requestAnimationFrame(step);
+  };
+  el._r = requestAnimationFrame(step);
+}
+function setNum(id, v, dec = 0) {
+  const el = $(id); el._v = v; el._d = dec;
+  if (el.closest(".tile.in")) animNum(el); else el.textContent = (0).toFixed(dec);
+}
+const setRing = (id, pct, color) => { const r = $(id); r.style.setProperty("--pv", Math.max(0, Math.min(100, pct))); if (color) r.style.setProperty("--rc", color); };
+
+function smoothPath(pts, lo, hi) {
+  const cl = y => Math.max(lo, Math.min(hi, y));
+  let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+  for (let k = 0; k < pts.length - 1; k++) {
+    const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+    d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + "," + cl(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+      (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + "," + cl(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+  }
+  return d;
+}
+
+function renderDash(S, c) {
+  const { R, P, i, cur, sum, mx, times } = c;
+  const peak = Math.max(...S), pk = S.indexOf(peak), hc = dashHex(peak);
+  $("dHero").style.setProperty("--hc", hc);
+  setNum("dPeak", peak);
+  $("dLvl").textContent = LV[lvlIdx(peak)].name;
+  $("dNow").textContent = "ตอนนี้ " + S[0] + "%";
+  $("dWhen").textContent = peak < 5 ? "ไม่พบสัญญาณความเสี่ยงใน 48 ชั่วโมงข้างหน้า" : "คาดว่าสูงสุด" + (pk ? "ช่วง " + hrsAhead(pk) + " (+" + pk + " ชม.)" : "ในตอนนี้");
+
+  /* กราฟเส้นเรียบ 0-48 ชม. สีเปลี่ยนตามระดับความเสี่ยง */
+  const W = 600, H = 230, PX = 10, PT = 26, PB = 12, ymax = Math.max(40, Math.min(100, Math.ceil((peak + 10) / 20) * 20));
+  const xs = o => PX + o / 48 * (W - 2 * PX), ys = v => H - PB - Math.min(v, ymax) / ymax * (H - PT - PB);
+  dd.S = S; dd.ys = ys;
+  const pts = S.map((v, o) => [xs(o), ys(v)]), line = smoothPath(pts, PT, H - PB);
+  const vs = [0, 25, 50, 75].filter(v => v < ymax).concat(ymax).reverse();
+  const stops = op => vs.map(v => '<stop offset="' + (1 - v / ymax).toFixed(3) + '" stop-color="rgb(' + colAt(v) + ')"' + (op ? ' stop-opacity="' + op + '"' : "") + "/>").join("");
+  const grid = [25, 50, 75].filter(t => t < ymax).map(t => '<line class="gl" x1="' + PX + '" x2="' + (W - PX) + '" y1="' + ys(t) + '" y2="' + ys(t) + '"/><text class="gt" x="' + (PX + 4) + '" y="' + (ys(t) - 5) + '">' + t + "%</text>").join("");
+  const px = Math.max(48, Math.min(W - 48, xs(pk)));
+  $("dChart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="กราฟความเสี่ยงน้ำท่วม 48 ชั่วโมง"><defs>' +
+    '<linearGradient id="dG" gradientUnits="userSpaceOnUse" x1="0" y1="' + PT + '" x2="0" y2="' + (H - PB) + '">' + stops() + "</linearGradient>" +
+    '<linearGradient id="dA" gradientUnits="userSpaceOnUse" x1="0" y1="' + PT + '" x2="0" y2="' + (H - PB) + '">' + stops(0.32) + "</linearGradient></defs>" + grid +
+    '<path class="ar" d="' + line + " L" + xs(48) + "," + (H - PB) + " L" + xs(0) + "," + (H - PB) + ' Z" fill="url(#dA)"/>' +
+    '<path class="ln" pathLength="1" d="' + line + '" stroke="url(#dG)"/>' +
+    (peak >= 5 ? '<circle class="pk" cx="' + xs(pk) + '" cy="' + ys(peak) + '" r="5"/><text class="pt" x="' + px + '" y="' + (ys(peak) - 12) + '">สูงสุด ' + peak + "%</text>" : "") +
+    '<line id="dScrub" x1="0" x2="0" y1="' + PT + '" y2="' + (H - PB) + '"/><circle id="dScrubDot" r="5" cx="0" cy="0"/></svg>';
+  $("dAxis").innerHTML = [0, 12, 24, 36, 48].map(o => "<span>" + (o ? hrsAhead(o) : "ตอนนี้") + "</span>").join("");
+
+  /* ฝน */
+  setNum("dR24", sum(i, i + 23), 1);
+  $("dR48").textContent = "48 ชม.: " + sum(i, i + 47).toFixed(1) + " มม.";
+  const rate = mx(R, i, i + 47); let ko = 0;
+  for (let k = 0; k <= 47; k++) if ((R[i + k] || 0) > (R[i + ko] || 0)) ko = k;
+  setNum("dRate", rate, 1);
+  $("dRateCap").textContent = rate < 0.1 ? "ไม่พบฝนใน 48 ชม." : rainWord(rate) + " · " + (ko ? hrsAhead(ko) : "ตอนนี้");
+  const pm = Math.round(mx(P, i, i + 47));
+  setNum("dProbN", pm); setRing("dProbRing", pm, "var(--accent)");
+
+  /* รายวัน */
+  const days = [];
+  for (let o = 0; o <= 48; o++) {
+    const ds = (times[i + o] || "").slice(0, 10);
+    let g = days.find(x => x.d === ds);
+    if (!g) { g = { d: ds, m: 0, r: 0 }; days.push(g); }
+    g.m = Math.max(g.m, S[o]); g.r += R[i + o] || 0;
+  }
+  $("dDaily").innerHTML = days.map((g, n) => {
+    const name = n === 0 ? "วันนี้" : n === 1 ? "พรุ่งนี้" : new Date(g.d + "T12:00:00").toLocaleDateString("th-TH", { weekday: "long" });
+    return '<div class="db"><b style="color:' + dashHex(g.m) + '">' + g.m + '%</b><u><i style="--h:' + Math.max(4, g.m) + "%;--c:" + dashHex(g.m) + '"></i></u><span>' + name + "</span><small>" + g.r.toFixed(1) + " มม.</small></div>";
+  }).join("");
+
+  /* ชั่วโมงเสี่ยงสูง */
+  const hi = S.filter(v => v >= 50).length, first = S.findIndex(v => v >= 50);
+  setNum("dHi", hi);
+  $("dHiCap").textContent = hi ? "ช่วงแรกเริ่ม " + (first ? hrsAhead(first) : "ตอนนี้") : "ไม่พบช่วงเสี่ยงสูงใน 48 ชม.";
+
+  /* สถานีน้ำ */
+  const st = nearStations().find(s => s.sc !== null);
+  if (st) {
+    const p = Math.round(st.fill);
+    setNum("dWN", p); setRing("dWRing", Math.min(100, p), stState(st)[2]);
+    $("dWName").textContent = st.name;
+    $("dWCap").textContent = stState(st)[0] + " · ห่าง " + st.d.toFixed(0) + " กม.";
+  } else {
+    setNum("dWN", 0); setRing("dWRing", 0);
+    $("dWName").textContent = "ไม่มีข้อมูล";
+    $("dWCap").textContent = "ไม่พบสถานีที่มีข้อมูลในรัศมี 50 กม.";
+  }
+
+  /* อากาศ */
+  setNum("dTemp", cur.temperature_2m, 1);
+  $("dHum").textContent = cur.relative_humidity_2m;
+  $("dHumBar").style.setProperty("--w", cur.relative_humidity_2m + "%");
+}
+
+/* เลื่อนเมาส์/นิ้วบนกราฟเพื่อดูค่าแต่ละชั่วโมง */
+(function () {
+  const box = $("dChart");
+  const hide = () => { const l = $("dScrub"), d = $("dScrubDot"); if (l) l.style.opacity = 0; if (d) d.style.opacity = 0; $("dTip").style.opacity = 0; };
+  box.addEventListener("pointermove", e => {
+    const svg = box.querySelector("svg"); if (!svg || !dd.S) return;
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 600;
+    const o = Math.max(0, Math.min(48, Math.round((px - 10) / 580 * 48))), x = 10 + o / 48 * 580, y = dd.ys(dd.S[o]);
+    const l = $("dScrub"), d = $("dScrubDot");
+    l.setAttribute("x1", x); l.setAttribute("x2", x); d.setAttribute("cx", x); d.setAttribute("cy", y);
+    l.style.opacity = 1; d.style.opacity = 1;
+    const tip = $("dTip");
+    tip.innerHTML = "<b>" + dd.S[o] + "%</b> · " + (o ? "+" + o + " ชม. (" + hrsAhead(o) + ")" : "ตอนนี้");
+    tip.style.left = Math.max(16, Math.min(84, x / 600 * 100)) + "%";
+    tip.style.top = Math.max(0, y * r.height / 230 - 44) + "px";
+    tip.style.opacity = 1;
+  });
+  box.addEventListener("pointerleave", hide);
+  box.addEventListener("pointercancel", hide);
+})();
+
+/* เลื่อนถึงการ์ดไหนก็ให้การ์ดนั้นค่อยๆ ลอยขึ้น และตัวเลขวิ่งนับขึ้น */
+const dashIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll("[data-n]").forEach(animNum);
+  dashIO.unobserve(e.target);
+}), { threshold: 0.18 }) : null;
+document.querySelectorAll(".tile").forEach((t, n) => {
+  t.style.setProperty("--n", n % 3);
+  if (dashIO) dashIO.observe(t); else { t.classList.add("in"); }
+});
+
+/* ---------- เกจความเสี่ยง ---------- */
+(function () {
+  const arc = "M20,120 A100,100 0 0 1 220,120";
+  $("gauge").innerHTML = '<svg viewBox="0 0 240 132" aria-hidden="true"><defs><linearGradient id="gGr" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="220" y2="0">' +
+    '<stop offset="0" style="stop-color:var(--ok)"/><stop offset=".38" style="stop-color:var(--warn)"/><stop offset=".68" style="stop-color:var(--high)"/><stop offset="1" style="stop-color:var(--crit)"/></linearGradient></defs>' +
+    '<path d="' + arc + '" fill="none" stroke="url(#gGr)" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/>' +
+    '<path id="gProg" d="' + arc + '" pathLength="100" fill="none" stroke="url(#gGr)" stroke-width="14" stroke-linecap="round" style="stroke-dasharray:100;stroke-dashoffset:100;opacity:0"/>' +
+    '<g id="gMk" class="gmk"><circle cx="20" cy="120" r="11" fill="#fff" style="stroke:var(--lvl);stroke-width:4"/></g></svg>';
+})();
+function setGauge(r) {
+  r = Math.max(0, Math.min(100, r));
+  $("gProg").style.strokeDashoffset = 100 - r;
+  $("gProg").style.opacity = r < 1 ? 0 : 1;
+  $("gMk").style.transform = "rotate(" + r * 1.8 + "deg)";
+}
+
+/* ---------- สภาพอากาศ (WMO weather code) ---------- */
+const isRainCode = c => (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
+function wxKind(c, day, rainMm) {
+  if (c >= 95) return ["storm", "พายุฝนฟ้าคะนอง"];
+  if (isRainCode(c)) return ["cloud-rain", c <= 57 ? "ฝนปรอย" : c >= 80 ? "ฝนตกเป็นช่วงๆ" : "ฝนตก"];
+  if (rainMm >= 0.1) return ["cloud-rain", "ฝนตก"];
+  if (c === 45 || c === 48) return ["fog", "มีหมอก"];
+  if (c === 3) return ["cloud", "เมฆมาก"];
+  if (c === 2) return [day ? "cloud-sun" : "cloud-moon", "มีเมฆบางส่วน"];
+  if (c === 1) return [day ? "sun" : "moon", "ท้องฟ้าโปร่ง"];
+  return [day ? "sun" : "moon", "ท้องฟ้าแจ่มใส"];
+}
+
+/* ---------- เอฟเฟกต์ฝนตกบน hero ---------- */
+const fx = { c: $("rainFx"), g: null, drops: [], rate: 0, raf: 0, w: 0, h: 0 };
+function fxSize() {
+  const p = fx.c.parentNode, dpr = Math.min(2, window.devicePixelRatio || 1);
+  fx.w = p.clientWidth; fx.h = p.clientHeight;
+  fx.c.width = Math.max(1, fx.w * dpr); fx.c.height = Math.max(1, fx.h * dpr);
+  fx.g = fx.c.getContext("2d"); fx.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+const fxDrop = fresh => ({ x: Math.random() * (fx.w + 80) - 40, y: fresh ? Math.random() * fx.h : -20, l: 10 + Math.random() * 16, v: 9 + Math.random() * 8 });
+function fxFrame() {
+  fx.raf = requestAnimationFrame(fxFrame);
+  if (!fx.c.offsetParent) return;
+  if (fx.c.parentNode.clientWidth !== fx.w || fx.c.parentNode.clientHeight !== fx.h) fxSize();
+  const g = fx.g, want = Math.round(fx.rate * 120);
+  g.clearRect(0, 0, fx.w, fx.h);
+  while (fx.drops.length < want) fx.drops.push(fxDrop(true));
+  if (fx.drops.length > want) fx.drops.length = want;
+  g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1.2; g.lineCap = "round"; g.beginPath();
+  for (const d of fx.drops) {
+    d.y += d.v; d.x += d.v * 0.18;
+    if (d.y > fx.h + 20) { d.y = -20; d.x = Math.random() * (fx.w + 80) - 40; }
+    g.moveTo(d.x, d.y); g.lineTo(d.x - d.l * 0.18, d.y - d.l);
+  }
+  g.stroke();
+}
+function fxStop() { cancelAnimationFrame(fx.raf); fx.raf = 0; if (fx.g) fx.g.clearRect(0, 0, fx.w, fx.h); fx.drops.length = 0; }
+function fxSet(rate) {
+  fx.rate = noMotion() ? 0 : rate;
+  if (fx.rate > 0 && !fx.raf && !document.hidden) { fxSize(); fxFrame(); }
+  else if (fx.rate === 0 && fx.raf) fxStop();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(fx.raf); fx.raf = 0; } else if (fx.rate > 0 && !fx.raf) { fxSize(); fxFrame(); } });
+
+/* ---------- Hero ---------- */
+function renderHero(S, c) {
+  const { R, i, cur, T, WC, times } = c;
+  const code = WC && WC[i] != null ? WC[i] : 0, hh = +(times[i] || "").slice(11, 13), day = hh >= 6 && hh < 18;
+  const raining = cur.rain >= 0.1 || isRainCode(code), idx = lvlIdx(S[0]);
+  $("hero").dataset.c = idx >= 3 ? "crit" : idx >= 2 ? "high" : raining ? (day ? "rain" : "nightrain") : code >= 3 ? (day ? "cloud" : "night") : (day ? "clear" : "night");
+  const k = wxKind(code, day, cur.rain);
+  $("hIco").setAttribute("href", "#i-" + k[0]);
+  $("hCond").textContent = k[1];
+  const t = $("hTemp"); t._v = Math.round(cur.temperature_2m); t._d = 0; animNum(t);
+  if (T) {
+    let hi = -99, lo = 99;
+    for (let o = 0; o < 24; o++) { const v = T[i + o]; if (v != null) { hi = Math.max(hi, v); lo = Math.min(lo, v); } }
+    $("hHL").textContent = "สูงสุด " + Math.round(hi) + "° · ต่ำสุด " + Math.round(lo) + "°";
+  } else $("hHL").textContent = "";
+  $("hRisk").textContent = "ความเสี่ยงน้ำท่วม " + S[0] + "% · " + LV[idx].name;
+  fxSet(raining ? Math.min(1, 0.3 + Math.max(cur.rain, R[i] || 0) / 10) : 0);
+}
+
+/* ---------- แถบรายชั่วโมง ---------- */
+function renderHourly(S, c) {
+  const { R, P, i, T, WC, times } = c, out = [];
+  for (let o = 0; o < 48; o++) {
+    const t = times[i + o] || "", h = +t.slice(11, 13), day = h >= 6 && h < 18, k = wxKind(WC ? WC[i + o] || 0 : 0, day, R[i + o] || 0);
+    const p = Math.round(P[i + o] || 0), tmp = T && T[i + o] != null ? Math.round(T[i + o]) : "--";
+    const lab = o === 0 ? "ตอนนี้" : h === 0 ? new Date(t).toLocaleDateString("th-TH", { weekday: "short" }) : String(h).padStart(2, "0");
+    out.push('<div class="hr' + (o ? "" : " now") + '" role="listitem"><span class="hr-t">' + lab + '</span><span class="hi hi-' + k[0] + '">' + ICON(k[0]) + "</span><b>" + tmp + "°</b><em>" + (p >= 10 ? p + "%" : "") + '</em><i style="--c:' + dashHex(S[o]) + '"></i></div>');
+  }
+  $("hrStrip").innerHTML = out.join("");
+}
+
+/* ---------- Skeleton ตอนโหลด + Tab bar ---------- */
+function stopLoading() { document.documentElement.classList.remove("loading"); }
+["hTemp", "hCond", "hHL", "hRisk", "num", "lvl", "advT", "advD", "rcNow", "rcMax", "sRain", "sMax", "sSum", "sTemp", "sHum",
+ "dPeak", "dLvl", "dNow", "dWhen", "dR24", "dR48", "dRate", "dRateCap", "dProbN", "dHi", "dHiCap", "dWN", "dWName", "dWCap", "dTemp", "dHum"]
+  .forEach(id => { const el = $(id); if (el) el.classList.add("sk"); });
+$("hrStrip").innerHTML = Array.from({ length: 8 }, () => '<div class="hr skc" aria-hidden="true"><span class="sb" style="width:26px;height:10px"></span><span class="sb" style="width:28px;height:28px;border-radius:50%"></span><span class="sb" style="width:30px;height:16px"></span><span class="sb" style="width:22px;height:10px"></span></div>').join("");
+setTimeout(stopLoading, 15000);   // กันค้างถ้าไม่มีข้อมูลเข้ามาเลย
+
+function tabThumb() {
+  const bar = $("tabbar");
+  if (!bar || !bar.offsetWidth) return;
+  const b = bar.querySelector('.tab[aria-current="page"]');
+  if (!b) { bar.style.setProperty("--to", 0); return; }
+  bar.style.setProperty("--to", 1);
+  bar.style.setProperty("--tx", b.offsetLeft + "px");
+  bar.style.setProperty("--tw", b.offsetWidth + "px");
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => bar.classList.add("ready"));
+}
+$("tabbar").addEventListener("click", e => {
+  const a = e.target.closest(".tab"); if (!a) return;
+  if (navigator.vibrate) navigator.vibrate(8);
+  if (a.getAttribute("aria-current") === "page") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
 
 /* ---------- ระบบ Alarm ---------- */
 const REPEAT_MS = 30 * 60 * 1000;   // ถ้ายังเสี่ยงอยู่ เตือนซ้ำทุก 30 นาที
@@ -1894,6 +2428,7 @@ function segThumb(el, sel) {
   if (!el.classList.contains("ready")) requestAnimationFrame(() => el.classList.add("ready"));
 }
 function refreshThumbs() {
+  tabThumb();
   segThumb($("rmSeg"), '[aria-selected="true"]');
   segThumb($("sosSeg"), '[aria-pressed="true"]');
 }
@@ -1908,6 +2443,8 @@ function applyView(v) {
   $("viewHead").hidden = v === "home";
   $("viewTitle").textContent = VIEWS[v];
   document.querySelectorAll(".menu-item[data-v]").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll(".tab").forEach(a => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  tabThumb();
   document.title = v === "home" ? baseTitle : VIEWS[v] + " · FAST";
   window.scrollTo(0, 0);
   requestAnimationFrame(() => { if (rm) rm.invalidateSize(); refreshThumbs(); });
